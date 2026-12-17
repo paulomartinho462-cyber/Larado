@@ -4,142 +4,208 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Larado IDX — Digital cookbooks and culinary inspiration.">
-<title>Larado IDX | Cook with Confidence</title>
+<meta name="theme-color" content="#244C3B">
+
+<title>Larado IDX | Digital Cookbooks & Culinary Inspiration</title>
+
+<meta name="description" content="Discover digital cookbooks, delicious recipes and culinary inspiration with Larado IDX.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+
+/* =========================
+   GLOBAL SETTINGS
+========================= */
+
 :root {
   --green: #244C3B;
-  --green2: #355F4B;
+  --green-dark: #19382B;
+  --green-light: #355F4B;
   --gold: #D7A56D;
   --cream: #F7F3EA;
   --white: #FFFFFF;
   --text: #30372F;
   --muted: #777B72;
   --terra: #C76F50;
+  --border: #E8E1D5;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
 
 body {
+  font-family: 'DM Sans', sans-serif;
   background: var(--cream);
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
   line-height: 1.7;
 }
 
-h1,h2,h3 {
+h1, h2, h3, h4 {
   font-family: 'Playfair Display', serif;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
-a { color: inherit; text-decoration: none; }
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input {
+  font-family: inherit;
+}
 
 .container {
   width: min(1160px, 90%);
   margin: auto;
 }
 
-.announcement {
+.eyebrow {
+  color: var(--terra);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 25px;
   background: var(--green);
   color: white;
+  border: 1px solid var(--green);
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn:hover {
+  background: var(--green-light);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--green);
+}
+
+.btn-outline:hover {
+  background: var(--green);
+  color: white;
+}
+
+section {
+  padding: 85px 0;
+}
+
+.section-heading {
+  max-width: 650px;
   text-align: center;
-  padding: 9px;
-  font-size: 11px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+  color: var(--green);
+  font-size: clamp(32px, 4vw, 45px);
+  margin-bottom: 15px;
+}
+
+.section-heading p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* =========================
+   ANNOUNCEMENT
+========================= */
+
+.announcement {
+  background: var(--green-dark);
+  color: white;
+  text-align: center;
+  padding: 9px 10px;
+  font-size: 10px;
   letter-spacing: 2px;
 }
 
+/* =========================
+   HEADER
+========================= */
+
 header {
   background: var(--cream);
-  padding: 22px 0;
-  border-bottom: 1px solid #e8e1d5;
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 100;
 }
 
 nav {
+  min-height: 82px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
 }
 
 .logo {
   font-family: 'Playfair Display', serif;
-  font-size: 27px;
+  font-size: 28px;
   font-weight: 700;
   color: var(--green);
   letter-spacing: -1px;
 }
 
-.logo span { color: var(--gold); }
+.logo span {
+  color: var(--gold);
+}
 
 .nav-links {
   display: flex;
-  gap: 28px;
   align-items: center;
+  gap: 27px;
   font-size: 13px;
 }
 
-.nav-links a:hover { color: var(--terra); }
-
-.btn {
-  display: inline-block;
-  background: var(--green);
-  color: white;
-  padding: 14px 25px;
-  border-radius: 3px;
-  font-size: 13px;
-  transition: .25s;
-  border: 1px solid var(--green);
-  cursor: pointer;
-}
-
-.btn:hover {
-  background: var(--green2);
-  transform: translateY(-2px);
-}
-
-.btn-light {
-  background: transparent;
-  color: var(--green);
-}
-
-.btn-light:hover {
-  background: var(--green);
-  color: white;
+.nav-links a:not(.btn):hover {
+  color: var(--terra);
 }
 
 .menu-btn {
   display: none;
-  border: 0;
+  border: none;
   background: none;
-  font-size: 25px;
+  font-size: 26px;
+  color: var(--green);
   cursor: pointer;
 }
 
-.hero { padding: 75px 0; }
+/* =========================
+   HERO
+========================= */
+
+.hero {
+  padding: 75px 0;
+}
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 65px;
-}
-
-.eyebrow {
-  color: var(--terra);
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 20px;
 }
 
 .hero h1 {
@@ -150,23 +216,21 @@ nav {
 
 .hero p {
   color: var(--muted);
+  font-size: 15px;
   max-width: 490px;
   margin-bottom: 30px;
 }
 
 .hero-actions {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 12px;
 }
 
 .hero-image {
   height: 480px;
   border-radius: 180px 180px 5px 5px;
-  background:
-    linear-gradient(#0001,#0001),
-    url('https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1000')
-    center/cover;
+  background: url('https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1100') center/cover;
 }
 
 .hero-note {
@@ -177,46 +241,31 @@ nav {
   font-style: italic;
 }
 
-section { padding: 85px 0; }
-
-.section-heading {
-  text-align: center;
-  max-width: 620px;
-  margin: 0 auto 45px;
-}
-
-.section-heading h2 {
-  color: var(--green);
-  font-size: clamp(32px, 4vw, 45px);
-  margin: 10px 0;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 14px;
-}
+/* =========================
+   FEATURES
+========================= */
 
 .features {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 35px;
 }
 
 .feature {
-  padding: 30px 20px;
   border-top: 1px solid var(--gold);
+  padding: 28px 20px;
 }
 
-.number {
+.feature-number {
   color: var(--terra);
-  font-size: 13px;
   letter-spacing: 2px;
+  font-size: 13px;
 }
 
 .feature h3 {
-  color: var(--green);
   font-size: 23px;
-  margin: 14px 0;
+  color: var(--green);
+  margin: 15px 0;
 }
 
 .feature p {
@@ -224,29 +273,38 @@ section { padding: 85px 0; }
   color: var(--muted);
 }
 
+/* =========================
+   CATEGORIES
+========================= */
+
 .categories {
   background: var(--green);
   color: white;
 }
 
-.categories .section-heading h2 { color: white; }
-.categories .section-heading p { color: #d4ddd5; }
+.categories .section-heading h2 {
+  color: white;
+}
+
+.categories .section-heading p {
+  color: #D4DDD5;
+}
 
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 22px;
 }
 
 .category {
-  height: 290px;
-  position: relative;
-  overflow: hidden;
+  height: 300px;
+  background-position: center;
+  background-size: cover;
   display: flex;
   align-items: end;
   padding: 25px;
-  background-size: cover;
-  background-position: center;
+  position: relative;
+  overflow: hidden;
   border-radius: 4px;
 }
 
@@ -258,25 +316,39 @@ section { padding: 85px 0; }
   transition: .3s;
 }
 
-.category:hover::before { background: #0008; }
+.category:hover::before {
+  background: #0008;
+}
 
-.category div {
+.category-content {
   position: relative;
   z-index: 1;
 }
 
-.category h3 { font-size: 26px; }
-.category p { font-size: 12px; color: #eee; }
+.category h3 {
+  font-size: 27px;
+}
 
-.library { background: #fff; }
+.category p {
+  font-size: 12px;
+  color: #eee;
+}
+
+/* =========================
+   DIGITAL LIBRARY
+========================= */
+
+.library {
+  background: white;
+}
 
 .search {
   width: 100%;
   padding: 15px;
-  border: 1px solid #dedbd3;
-  margin-bottom: 20px;
-  font: inherit;
+  border: 1px solid var(--border);
+  font-size: 14px;
   outline-color: var(--green);
+  margin-bottom: 20px;
 }
 
 .filters {
@@ -287,11 +359,12 @@ section { padding: 85px 0; }
 }
 
 .filter {
-  padding: 9px 17px;
   border: 1px solid #ddd;
   background: white;
+  padding: 9px 17px;
   cursor: pointer;
   border-radius: 3px;
+  font-size: 12px;
 }
 
 .filter.active {
@@ -302,33 +375,42 @@ section { padding: 85px 0; }
 
 .products {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 25px;
 }
 
 .product {
   border: 1px solid #eee;
   padding-bottom: 22px;
+  transition: .25s;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #0000000c;
 }
 
 .product img {
   width: 100%;
-  height: 230px;
+  height: 245px;
   object-fit: cover;
 }
 
-.product-content { padding: 18px; }
+.product-content {
+  padding: 20px;
+}
 
 .product small {
   color: var(--terra);
-  text-transform: uppercase;
+  font-size: 10px;
   letter-spacing: 1px;
+  font-weight: 700;
 }
 
 .product h3 {
-  font-size: 22px;
   color: var(--green);
-  margin: 8px 0;
+  font-size: 22px;
+  margin: 9px 0;
 }
 
 .product p {
@@ -338,14 +420,26 @@ section { padding: 85px 0; }
 }
 
 .price {
-  font-weight: 700;
   color: var(--green);
-  margin-bottom: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 15px;
 }
+
+.no-results {
+  display: none;
+  text-align: center;
+  padding: 35px;
+  color: var(--muted);
+}
+
+/* =========================
+   HOW IT WORKS
+========================= */
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 30px;
   text-align: center;
 }
@@ -356,8 +450,8 @@ section { padding: 85px 0; }
 
 .step-number {
   font-family: 'Playfair Display', serif;
-  font-size: 48px;
   color: var(--gold);
+  font-size: 50px;
 }
 
 .step h3 {
@@ -370,25 +464,33 @@ section { padding: 85px 0; }
   font-size: 14px;
 }
 
+/* =========================
+   QUOTE
+========================= */
+
 .quote {
   background: var(--green);
   color: white;
   text-align: center;
-  padding: 85px 20px;
+  padding: 90px 20px;
 }
 
 .quote h2 {
-  font-size: 32px;
-  max-width: 650px;
+  max-width: 700px;
   margin: auto;
+  font-size: clamp(27px, 4vw, 38px);
 }
 
 .quote p {
   color: var(--gold);
   font-size: 11px;
   letter-spacing: 2px;
-  margin-top: 20px;
+  margin-top: 22px;
 }
+
+/* =========================
+   FAQ
+========================= */
 
 .faq-list {
   max-width: 760px;
@@ -396,7 +498,7 @@ section { padding: 85px 0; }
 }
 
 details {
-  border-bottom: 1px solid #dedbd3;
+  border-bottom: 1px solid var(--border);
   padding: 20px 5px;
 }
 
@@ -404,6 +506,7 @@ summary {
   cursor: pointer;
   color: var(--green);
   font-weight: 600;
+  font-size: 15px;
 }
 
 details p {
@@ -412,9 +515,24 @@ details p {
   font-size: 14px;
 }
 
+/* =========================
+   NEWSLETTER
+========================= */
+
 .newsletter {
   background: #EAE3D6;
   text-align: center;
+}
+
+.newsletter h2 {
+  color: var(--green);
+  font-size: 37px;
+}
+
+.newsletter p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 10px;
 }
 
 .newsletter form {
@@ -429,44 +547,162 @@ details p {
   min-width: 0;
   padding: 14px;
   border: 1px solid #ddd;
-  font: inherit;
+  font-size: 13px;
 }
 
+/* =========================
+   ABOUT
+========================= */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.about-grid h2 {
+  color: var(--green);
+  font-size: 43px;
+  margin-bottom: 20px;
+}
+
+.about-grid p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.about-image {
+  height: 400px;
+  background: url('https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1000') center/cover;
+  border-radius: 4px;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+  text-align: center;
+  background: white;
+}
+
+.contact h2 {
+  color: var(--green);
+  font-size: 43px;
+  margin-bottom: 15px;
+}
+
+.contact p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================
+   LEGAL POLICIES
+========================= */
+
+.legal-section {
+  padding: 80px 0;
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 90px;
+}
+
+.legal-section:nth-of-type(even) {
+  background: white;
+}
+
+.legal-content {
+  max-width: 850px;
+}
+
+.legal-content h2 {
+  color: var(--green);
+  font-size: 43px;
+  margin-bottom: 12px;
+}
+
+.legal-content h3 {
+  color: var(--green);
+  font-size: 21px;
+  margin: 30px 0 10px;
+}
+
+.legal-content p {
+  color: #666C64;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 14px;
+}
+
+.legal-date {
+  color: var(--terra) !important;
+  font-size: 12px !important;
+  margin-bottom: 25px !important;
+  font-weight: 600;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
 footer {
-  background: #19382B;
+  background: var(--green-dark);
   color: white;
-  padding: 55px 0 20px;
+  padding: 60px 0 20px;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1.5fr;
   gap: 45px;
-  margin-bottom: 40px;
+  margin-bottom: 45px;
 }
 
 footer h3 {
   color: var(--gold);
-  margin-bottom: 15px;
+  font-size: 19px;
+  margin-bottom: 18px;
 }
 
 footer p, footer a {
-  color: #c6d1c9;
+  color: #C6D1C9;
   font-size: 13px;
 }
 
-footer a { display: block; margin: 8px 0; }
+footer a {
+  display: block;
+  margin: 10px 0;
+  transition: .2s;
+}
+
+footer a:hover {
+  color: var(--gold);
+}
+
+.footer-logo {
+  color: white;
+}
 
 .footer-bottom {
   border-top: 1px solid #ffffff22;
   padding-top: 20px;
   text-align: center;
-  color: #aab9ae;
+  color: #AAB9AE;
   font-size: 11px;
 }
 
-@media(max-width:800px) {
-  .menu-btn { display: block; }
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 800px) {
+
+  .menu-btn {
+    display: block;
+  }
 
   .nav-links {
     display: none;
@@ -477,340 +713,1094 @@ footer a { display: block; margin: 8px 0; }
     background: var(--cream);
     flex-direction: column;
     padding: 25px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--border);
+    gap: 20px;
   }
 
-  .nav-links.open { display: flex; }
+  .nav-links.open {
+    display: flex;
+  }
 
-  .hero-grid { grid-template-columns: 1fr; gap: 35px; }
-  .hero-image { height: 360px; }
-  .features,.category-grid,.products,.steps { grid-template-columns: 1fr; }
-  .category { height: 250px; }
-  .footer-grid { grid-template-columns: 1fr; }
-  .hero { padding-top: 45px; }
-  section { padding: 60px 0; }
+  .hero-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-image {
+    height: 350px;
+  }
+
+  .features,
+  .category-grid,
+  .products,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .category {
+    height: 260px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .newsletter form {
+    flex-direction: column;
+  }
+
+  .about-image {
+    height: 300px;
+  }
+
+  section {
+    padding: 60px 0;
+  }
+
+  .hero {
+    padding-top: 45px;
+  }
+
+  .legal-content h2 {
+    font-size: 34px;
+  }
 }
 
-@media(min-width:801px) and (max-width:1050px) {
-  .nav-links { gap: 13px; }
-}
 </style>
 </head>
 
 <body>
 
+<!-- ANNOUNCEMENT -->
+
 <div class="announcement">
 DIGITAL COOKBOOKS · CULINARY INSPIRATION · MADE FOR EVERYDAY COOKS
 </div>
 
+<!-- HEADER -->
+
 <header>
 <div class="container">
 <nav>
-<a class="logo" href="#home">Larado <span>IDX.</span></a>
 
-<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<a href="#home" class="logo">
+Larado <span>IDX.</span>
+</a>
+
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">
+☰
+</button>
 
 <div class="nav-links" id="navLinks">
-<a href="#home">Home</a>
-<a href="#library">Digital Library</a>
-<a href="#about">About Us</a>
-<a href="#contact">Contact</a>
-<a href="#library" class="btn">Explore Library</a>
+
+<a href="#home" onclick="closeMenu()">Home</a>
+<a href="#library" onclick="closeMenu()">Digital Library</a>
+<a href="#about" onclick="closeMenu()">About Us</a>
+<a href="#contact" onclick="closeMenu()">Contact</a>
+
+<a href="#library" class="btn" onclick="closeMenu()">
+Explore Library
+</a>
+
 </div>
 </nav>
 </div>
 </header>
 
 <main>
+
+<!-- HERO -->
+
 <section class="hero" id="home">
 <div class="container hero-grid">
+
 <div>
-<div class="eyebrow">A LITTLE INSPIRATION FOR YOUR KITCHEN</div>
-<h1>Cook with confidence.<br>Enjoy every bite.</h1>
+
+<div class="eyebrow">
+A LITTLE INSPIRATION FOR YOUR KITCHEN
+</div>
+
+<h1>
+Cook with confidence.<br>
+Enjoy every bite.
+</h1>
+
 <p>
 Discover digital cookbooks, practical recipes and
 thoughtful culinary guides designed to make everyday
 cooking easier, more enjoyable and full of flavour.
 </p>
+
 <div class="hero-actions">
 <a href="#library" class="btn">Explore our cookbooks</a>
-<a href="#about" class="btn btn-light">Our story</a>
+<a href="#about" class="btn btn-outline">Our story</a>
 </div>
+
 </div>
+
 <div>
 <div class="hero-image"></div>
 <div class="hero-note">Good food begins at home.</div>
 </div>
+
 </div>
 </section>
+
+<!-- FEATURES -->
 
 <section>
 <div class="container">
+
 <div class="section-heading">
+
 <div class="eyebrow">THE LARADO IDX DIFFERENCE</div>
+
 <h2>Make room for more joy around the table.</h2>
-<p>Cooking does not need to be complicated. The right inspiration can turn everyday ingredients into meals worth sharing.</p>
+
+<p>
+Cooking does not need to be complicated.
+The right inspiration can turn everyday ingredients
+into meals worth sharing.
+</p>
+
 </div>
 
 <div class="features">
+
 <div class="feature">
-<span class="number">01</span>
+<div class="feature-number">01</div>
 <h3>Simple to follow</h3>
-<p>Clear, approachable digital guides that help you feel more comfortable in the kitchen.</p>
+<p>
+Clear and approachable digital guides that help you
+feel more comfortable in the kitchen.
+</p>
 </div>
+
 <div class="feature">
-<span class="number">02</span>
+<div class="feature-number">02</div>
 <h3>Ideas for every occasion</h3>
-<p>From everyday family meals to special desserts and elevated dishes, find inspiration for your table.</p>
+<p>
+From everyday family meals to special desserts,
+find inspiration for your table.
+</p>
 </div>
+
 <div class="feature">
-<span class="number">03</span>
+<div class="feature-number">03</div>
 <h3>Learn at your pace</h3>
-<p>Explore your digital resources whenever it suits you, from the comfort of your home.</p>
+<p>
+Explore your digital resources whenever it suits you,
+from the comfort of your home.
+</p>
 </div>
+
 </div>
 </div>
 </section>
+
+<!-- CATEGORIES -->
 
 <section class="categories">
 <div class="container">
+
 <div class="section-heading">
+
 <div class="eyebrow">BROWSE BY YOUR APPETITE</div>
+
 <h2>Find your kind of cooking.</h2>
-<p>Explore collections created for different moods, moments and kitchen adventures.</p>
+
+<p>
+Explore collections created for different moods,
+moments and kitchen adventures.
+</p>
+
 </div>
 
 <div class="category-grid">
+
 <a href="#library" class="category"
-style="background-image:url('https://images.unsplash.com/photo-1547592180-85f173990554?w=800')">
-<div><h3>Homemade Food</h3><p>Everyday favourites →</p></div>
+style="background-image:url('https://images.unsplash.com/photo-1547592180-85f173990554?w=900')">
+
+<div class="category-content">
+<h3>Homemade Food</h3>
+<p>Everyday favourites →</p>
+</div>
 </a>
 
 <a href="#library" class="category"
-style="background-image:url('https://images.unsplash.com/photo-1558030006-450675393462?w=800')">
-<div><h3>Gourmet</h3><p>A little something special →</p></div>
+style="background-image:url('https://images.unsplash.com/photo-1558030006-450675393462?w=900')">
+
+<div class="category-content">
+<h3>Gourmet</h3>
+<p>A little something special →</p>
+</div>
 </a>
 
 <a href="#library" class="category"
-style="background-image:url('https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800')">
-<div><h3>Desserts</h3><p>Save room for sweet →</p></div>
+style="background-image:url('https://images.unsplash.com/photo-1488477181946-6428a0291777?w=900')">
+
+<div class="category-content">
+<h3>Desserts</h3>
+<p>Save room for sweet →</p>
+</div>
 </a>
+
 </div>
 </div>
 </section>
 
+<!-- LIBRARY -->
+
 <section class="library" id="library">
 <div class="container">
+
 <div class="section-heading">
+
 <div class="eyebrow">A TASTE OF OUR LIBRARY</div>
+
 <h2>Popular picks.</h2>
-<p>Discover digital guides to inspire your next creation.</p>
+
+<p>
+Discover digital guides to inspire your next creation.
+</p>
+
 </div>
 
-<input id="search" class="search" type="search"
+<input
+id="search"
+class="search"
+type="search"
 placeholder="Search cookbooks..."
-oninput="filterProducts()">
+oninput="filterProducts()"
+aria-label="Search cookbooks">
 
 <div class="filters">
-<button class="filter active" onclick="setCategory('All',this)">All</button>
-<button class="filter" onclick="setCategory('Homemade',this)">Homemade food</button>
-<button class="filter" onclick="setCategory('Gourmet',this)">Gourmet</button>
-<button class="filter" onclick="setCategory('Desserts',this)">Desserts</button>
+
+<button class="filter active"
+onclick="setCategory('All',this)">All</button>
+
+<button class="filter"
+onclick="setCategory('Homemade',this)">Homemade Food</button>
+
+<button class="filter"
+onclick="setCategory('Gourmet',this)">Gourmet</button>
+
+<button class="filter"
+onclick="setCategory('Desserts',this)">Desserts</button>
+
 </div>
 
 <div class="products" id="products">
 
-<div class="product" data-category="Homemade">
-<img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800" alt="Homemade food">
+<article class="product" data-category="Homemade">
+
+<img
+src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900"
+alt="Homemade food cookbook">
+
 <div class="product-content">
+
 <small>HOMEMADE FOOD</small>
+
 <h3>Everyday Cooking Guide</h3>
-<p>Simple and delicious recipes for your everyday meals.</p>
+
+<p>
+Simple and delicious recipes for your everyday meals.
+</p>
+
 <div class="price">R 149.00</div>
-<a href="#" class="btn">View cookbook</a>
-</div>
-</div>
 
-<div class="product" data-category="Gourmet">
-<img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800" alt="Gourmet food">
+<a href="#" class="btn">View cookbook</a>
+
+</div>
+</article>
+
+<article class="product" data-category="Gourmet">
+
+<img
+src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900"
+alt="Gourmet food cookbook">
+
 <div class="product-content">
+
 <small>GOURMET</small>
+
 <h3>The Gourmet Collection</h3>
-<p>Discover refined dishes and bring something special to your table.</p>
+
+<p>
+Discover refined dishes and bring something
+special to your table.
+</p>
+
 <div class="price">R 199.00</div>
-<a href="#" class="btn">View cookbook</a>
-</div>
-</div>
 
-<div class="product" data-category="Desserts">
-<img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800" alt="Desserts">
+<a href="#" class="btn">View cookbook</a>
+
+</div>
+</article>
+
+<article class="product" data-category="Desserts">
+
+<img
+src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=900"
+alt="Dessert cookbook">
+
 <div class="product-content">
+
 <small>DESSERTS</small>
+
 <h3>Sweet Moments</h3>
-<p>Delicious dessert ideas for every special occasion.</p>
+
+<p>
+Delicious dessert ideas for every special occasion.
+</p>
+
 <div class="price">R 129.00</div>
+
 <a href="#" class="btn">View cookbook</a>
-</div>
-</div>
 
 </div>
+</article>
+
+</div>
+
+<div class="no-results" id="noResults">
+No cookbooks found. Try another search.
+</div>
+
 </div>
 </section>
 
+<!-- HOW IT WORKS -->
+
 <section>
 <div class="container">
+
 <div class="section-heading">
+
 <div class="eyebrow">A SIMPLE WAY TO GET STARTED</div>
+
 <h2>Your next favourite recipe is just a few steps away.</h2>
+
 </div>
 
 <div class="steps">
+
 <div class="step">
 <div class="step-number">01</div>
 <h3>Choose your guide</h3>
-<p>Browse the digital library and find a cookbook that inspires you.</p>
+<p>
+Browse the digital library and find a cookbook
+that inspires you.
+</p>
 </div>
+
 <div class="step">
 <div class="step-number">02</div>
 <h3>Get instant access</h3>
-<p>Complete your purchase using the checkout link provided with the product.</p>
+<p>
+Complete your purchase using the checkout
+link provided with the product.
+</p>
 </div>
+
 <div class="step">
 <div class="step-number">03</div>
 <h3>Start creating</h3>
-<p>Open your digital guide and bring fresh inspiration into your kitchen.</p>
+<p>
+Open your digital guide and bring fresh
+inspiration into your kitchen.
+</p>
 </div>
+
 </div>
 </div>
 </section>
 
+<!-- QUOTE -->
+
 <div class="quote">
-<h2>“The best memories are often made around a table filled with good food.”</h2>
+
+<h2>
+“The best memories are often made around a table filled with good food.”
+</h2>
+
 <p>THE LARADO IDX PHILOSOPHY</p>
+
 </div>
+
+<!-- FAQ -->
 
 <section>
 <div class="container">
+
 <div class="section-heading">
+
 <div class="eyebrow">A FEW HELPFUL ANSWERS</div>
+
 <h2>Frequently asked questions</h2>
+
 </div>
 
 <div class="faq-list">
+
 <details>
 <summary>What is a digital cookbook?</summary>
-<p>A digital cookbook is an electronic recipe guide that you can access on a compatible phone, tablet or computer.</p>
+<p>
+A digital cookbook is an electronic recipe guide
+that you can access on a compatible phone,
+tablet or computer.
+</p>
 </details>
+
 <details>
 <summary>How do I receive my purchase?</summary>
-<p>Delivery and access instructions are provided through the checkout and delivery process for each product.</p>
+<p>
+Delivery and access instructions are provided
+through the checkout and delivery process
+for each product.
+</p>
 </details>
+
 <details>
 <summary>Can I access the guides on my phone?</summary>
-<p>Yes. Digital guides are designed to be viewed on smartphones, tablets and computers.</p>
+<p>
+Yes. Digital guides are designed to be viewed
+on smartphones, tablets and computers.
+</p>
 </details>
+
 <details>
-<summary>Who can I contact for help?</summary>
-<p>Send us a message through our contact information.</p>
+<summary>Can I request assistance with my order?</summary>
+<p>
+Yes. Contact our customer support team using
+the email address provided on this website.
+</p>
 </details>
+
+<details>
+<summary>What is your refund policy?</summary>
+<p>
+Our refund and cancellation terms are explained
+in our Refund & Cancellation Policy.
+</p>
+<a href="#refunds" class="btn" style="margin-top:12px">
+Read refund policy
+</a>
+</details>
+
 </div>
 </div>
 </section>
+
+<!-- NEWSLETTER -->
 
 <section class="newsletter">
 <div class="container">
+
 <div class="eyebrow">A LITTLE NOTE FROM OUR KITCHEN</div>
+
 <h2>Fresh inspiration, occasionally.</h2>
-<p>Get cooking ideas and updates from Larado IDX.</p>
+
+<p>
+Get cooking ideas and updates from Larado IDX.
+</p>
+
 <form onsubmit="subscribe(event)">
-<input type="email" placeholder="Your email address" required>
-<button class="btn">Subscribe</button>
+
+<input
+type="email"
+placeholder="Your email address"
+required
+aria-label="Email address">
+
+<button type="submit" class="btn">
+Subscribe
+</button>
+
 </form>
+
 </div>
 </section>
+
+<!-- ABOUT -->
 
 <section id="about">
-<div class="container hero-grid">
+<div class="container about-grid">
+
 <div>
+
 <div class="eyebrow">A WARM WELCOME TO OUR KITCHEN</div>
-<h2 style="font-size:43px;color:var(--green)">About Larado IDX</h2>
-<p style="margin-top:20px;color:var(--muted)">
-We believe good food brings people together, and that everyone deserves to feel confident creating something delicious.
+
+<h2>About Larado IDX</h2>
+
+<p>
+We believe good food brings people together,
+and that everyone deserves to feel confident
+creating something delicious.
 </p>
-<p style="margin-top:15px;color:var(--muted)">
-Larado IDX is an online culinary inspiration business offering digital cookbooks, easy-to-follow recipes, cooking guides and meal inspiration.
+
+<p>
+Larado IDX is an online culinary inspiration
+business offering digital cookbooks, easy-to-follow
+recipes, cooking guides and meal inspiration.
 </p>
-<a href="#library" class="btn" style="margin-top:25px">Explore the library</a>
+
+<a href="#library" class="btn">Explore the library</a>
+
 </div>
-<div class="hero-image"
-style="background-image:url('https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1000')">
-</div>
+
+<div class="about-image"></div>
+
 </div>
 </section>
 
-<section id="contact">
-<div class="container section-heading">
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+<div class="container">
+
 <div class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</div>
+
 <h2>Get in touch.</h2>
-<p>Have a question about our digital cookbooks, an order or our business? Send us a message.</p>
-<a href="mailto:hello@laradoidx.com" class="btn" style="margin-top:25px">Email us</a>
+
+<p>
+Have a question about our digital cookbooks,
+an order or our business?
+Send us a message.
+</p>
+
+<a href="mailto:hello@laradoidx.com"
+class="btn"
+style="margin-top:25px">
+Email us
+</a>
+
 </div>
 </section>
+
+<!-- =========================
+     PRIVACY POLICY
+========================= -->
+
+<section class="legal-section" id="privacy">
+<div class="container legal-content">
+
+<div class="eyebrow">YOUR INFORMATION</div>
+
+<h2>Privacy Policy</h2>
+
+<p class="legal-date">Last updated: December 2026</p>
+
+<p>
+Larado IDX respects your privacy. This Privacy Policy
+explains how personal information may be collected,
+used, stored and protected when you visit our website
+or purchase our digital products.
+</p>
+
+<h3>1. Information We Collect</h3>
+
+<p>
+We may collect personal information such as your
+name, email address, contact details, order information
+and any information you voluntarily provide when
+contacting us.
+</p>
+
+<p>
+Payment information is generally processed by our
+third-party payment providers. We do not intend to
+store full payment card details on this website.
+</p>
+
+<h3>2. How We Use Your Information</h3>
+
+<p>
+Information may be used to:
+</p>
+
+<p>
+• Process and manage customer orders.<br>
+• Deliver purchased digital products.<br>
+• Respond to customer enquiries.<br>
+• Provide customer support.<br>
+• Improve our website and services.<br>
+• Communicate important order updates.<br>
+• Comply with applicable legal obligations.
+</p>
+
+<h3>3. Sharing of Information</h3>
+
+<p>
+We may share necessary information with trusted
+third-party service providers involved in payment
+processing, website hosting, email communication,
+analytics and digital product delivery.
+</p>
+
+<p>
+We do not intend to sell customers' personal
+information to third parties.
+</p>
+
+<h3>4. Cookies and Tracking Technologies</h3>
+
+<p>
+Our website may use cookies and similar technologies
+to improve functionality, understand website usage
+and support third-party services.
+</p>
+
+<p>
+You can manage cookies through your browser settings.
+Disabling certain cookies may affect some website
+features.
+</p>
+
+<h3>5. Data Security</h3>
+
+<p>
+We take reasonable technical and organisational
+measures to protect personal information against
+unauthorised access, disclosure, alteration or loss.
+However, no online system can guarantee absolute
+security.
+</p>
+
+<h3>6. Data Retention</h3>
+
+<p>
+Personal information is retained for as long as
+reasonably necessary to provide our services,
+maintain business records, resolve disputes
+and meet applicable legal requirements.
+</p>
+
+<h3>7. Your Privacy Rights</h3>
+
+<p>
+Depending on applicable law, you may have the right
+to request access to personal information, request
+corrections, raise objections or request deletion
+where legally permitted.
+</p>
+
+<h3>8. Third-Party Websites</h3>
+
+<p>
+Our website may contain links to external websites
+or payment platforms. We are not responsible for
+the privacy practices of those third-party services.
+We encourage customers to review their respective
+privacy policies.
+</p>
+
+<h3>9. Changes to This Policy</h3>
+
+<p>
+We may update this Privacy Policy from time to time.
+Any changes will be published on this page with
+an updated revision date.
+</p>
+
+<h3>10. Contact</h3>
+
+<p>
+For privacy-related enquiries, contact us at:
+<br>
+<strong>hello@laradoidx.com</strong>
+</p>
+
+</div>
+</section>
+
+<!-- =========================
+     TERMS OF SALE
+========================= -->
+
+<section class="legal-section" id="terms">
+<div class="container legal-content">
+
+<div class="eyebrow">WEBSITE TERMS</div>
+
+<h2>Terms of Sale</h2>
+
+<p class="legal-date">Last updated: December 2026</p>
+
+<p>
+These Terms of Sale govern purchases made through
+Larado IDX. By accessing our website or placing
+an order, you agree to the applicable terms
+described below.
+</p>
+
+<h3>1. About Our Products</h3>
+
+<p>
+Larado IDX offers digital products which may include
+cookbooks, recipe collections, cooking guides,
+meal-planning resources and other culinary materials.
+</p>
+
+<p>
+Product descriptions, contents, formats and prices
+are displayed on the relevant product pages.
+Customers should review the product information
+before completing a purchase.
+</p>
+
+<h3>2. Orders and Payments</h3>
+
+<p>
+Orders must be placed through the designated
+checkout process. Payment must be successfully
+completed before access to purchased digital
+products is provided.
+</p>
+
+<p>
+Prices, currency, applicable taxes and any additional
+fees should be displayed during checkout.
+</p>
+
+<h3>3. Digital Delivery</h3>
+
+<p>
+Digital products are delivered electronically
+through the delivery method specified during
+the purchase process.
+</p>
+
+<p>
+Customers are responsible for providing a valid
+email address and ensuring that their devices
+are compatible with the supplied file formats.
+</p>
+
+<h3>4. Customer Responsibilities</h3>
+
+<p>
+Customers agree to provide accurate information
+when placing orders and to use purchased products
+in accordance with these terms.
+</p>
+
+<h3>5. Intellectual Property</h3>
+
+<p>
+All original content, digital publications,
+designs, graphics, text and materials made available
+by Larado IDX are protected by applicable
+intellectual property laws.
+</p>
+
+<p>
+Unless expressly authorised in writing, customers
+may not reproduce, resell, redistribute, publish
+or commercially exploit our digital products.
+</p>
+
+<h3>6. Personal Use Licence</h3>
+
+<p>
+Unless a different licence is expressly stated,
+purchased digital products are intended for the
+personal, non-commercial use of the purchaser.
+</p>
+
+<h3>7. Product Information</h3>
+
+<p>
+We make reasonable efforts to ensure that product
+descriptions and information are accurate.
+However, recipes and cooking results may vary
+depending on ingredients, equipment and preparation.
+</p>
+
+<h3>8. Website Availability</h3>
+
+<p>
+We may occasionally update, modify or temporarily
+suspend parts of our website for maintenance,
+security or operational reasons.
+</p>
+
+<h3>9. Limitation of Liability</h3>
+
+<p>
+To the extent permitted by applicable law,
+Larado IDX is not responsible for indirect losses
+arising from the improper use of our products
+or circumstances beyond our reasonable control.
+</p>
+
+<p>
+Nothing in these terms excludes liability or
+consumer rights that cannot legally be excluded.
+</p>
+
+<h3>10. Changes to These Terms</h3>
+
+<p>
+We may update these Terms of Sale from time to time.
+Updated terms will be published on this page.
+</p>
+
+<h3>11. Applicable Law</h3>
+
+<p>
+These terms are subject to applicable laws and
+consumer protection requirements. Nothing in
+these terms is intended to deprive customers
+of mandatory rights available under the law
+applicable to their purchase.
+</p>
+
+<h3>12. Contact</h3>
+
+<p>
+For questions about these terms or an order,
+contact:
+<br>
+<strong>hello@laradoidx.com</strong>
+</p>
+
+</div>
+</section>
+
+<!-- =========================
+     REFUND POLICY
+========================= -->
+
+<section class="legal-section" id="refunds">
+<div class="container legal-content">
+
+<div class="eyebrow">CUSTOMER CARE</div>
+
+<h2>Refund & Cancellation Policy</h2>
+
+<p class="legal-date">Last updated: December 2026</p>
+
+<p>
+At Larado IDX, we want every customer to have
+a positive experience with our digital products.
+This policy explains how refund, cancellation
+and product access enquiries are handled.
+</p>
+
+<h3>1. Digital Products</h3>
+
+<p>
+Our products are delivered digitally and may include
+cookbooks, recipe collections, cooking guides
+and other downloadable resources.
+</p>
+
+<p>
+Before purchasing, customers should carefully
+review the product description, contents,
+file format and delivery information.
+</p>
+
+<h3>2. Digital Delivery Problems</h3>
+
+<p>
+If you have completed a purchase but have not
+received your digital product, cannot access
+your download or experience a technical issue,
+please contact our customer support team.
+</p>
+
+<p>
+We will make reasonable efforts to investigate
+the issue and help restore access.
+</p>
+
+<h3>3. Defective or Incorrect Products</h3>
+
+<p>
+If a digital product is defective, corrupted
+or materially different from its description,
+please contact us with your order details
+and a description of the problem.
+</p>
+
+<p>
+We will review the issue and provide an appropriate
+remedy in accordance with applicable law.
+</p>
+
+<h3>4. Refund Requests</h3>
+
+<p>
+Refund requests will be reviewed individually
+based on the circumstances of the purchase,
+the condition and delivery of the product
+and applicable consumer protection laws.
+</p>
+
+<p>
+Nothing in this policy is intended to remove
+or restrict any mandatory refund rights
+available under applicable law.
+</p>
+
+<h3>5. Order Cancellation</h3>
+
+<p>
+If you wish to cancel an order, please contact
+us as soon as possible.
+</p>
+
+<p>
+Whether an order can be cancelled may depend
+on its payment and delivery status and the
+applicable legal requirements.
+</p>
+
+<h3>6. How to Request Assistance</h3>
+
+<p>
+To request a refund, report a delivery problem
+or enquire about cancellation, please email:
+</p>
+
+<p>
+<strong>hello@laradoidx.com</strong>
+</p>
+
+<p>
+Please include:
+<br>
+• Your full name.<br>
+• Your order reference.<br>
+• The email address used during checkout.<br>
+• A clear explanation of your request.
+</p>
+
+<h3>7. Processing and Communication</h3>
+
+<p>
+We will review your enquiry and communicate
+the outcome and any next steps. Where a refund
+is approved, the applicable payment provider's
+processing procedures and timelines may apply.
+</p>
+
+<h3>8. Contact</h3>
+
+<p>
+For refund and cancellation enquiries,
+contact our customer support team at:
+<br>
+<strong>hello@laradoidx.com</strong>
+</p>
+
+</div>
+</section>
+
 </main>
+
+<!-- FOOTER -->
 
 <footer>
 <div class="container">
+
 <div class="footer-grid">
+
 <div>
-<div class="logo" style="color:white">Larado <span>IDX.</span></div>
-<p style="margin-top:15px;max-width:330px">
-Digital cookbooks and culinary inspiration to help you cook with confidence and enjoy every bite.
-</p>
+
+<div class="logo footer-logo">
+Larado <span>IDX.</span>
 </div>
+
+<p style="margin-top:15px;max-width:330px">
+Digital cookbooks and culinary inspiration
+to help you cook with confidence and enjoy
+every bite.
+</p>
+
+</div>
+
 <div>
+
 <h3>Explore</h3>
+
 <a href="#home">Home</a>
 <a href="#library">Digital Library</a>
 <a href="#about">About Us</a>
 <a href="#contact">Contact</a>
+
 </div>
+
 <div>
+
 <h3>Information</h3>
-<a href="#">Privacy Policy</a>
-<a href="#">Terms of Sale</a>
-<a href="#">Refund Policy</a>
-<a href="mailto:hello@laradoidx.com">Email us</a>
+
+<a href="#privacy">Privacy Policy</a>
+<a href="#terms">Terms of Sale</a>
+<a href="#refunds">Refund & Cancellation Policy</a>
+<a href="mailto:hello@laradoidx.com">Customer Support</a>
+
 </div>
+
 </div>
+
 <div class="footer-bottom">
-© 2026 Larado IDX. All rights reserved.
+© <span id="year"></span> Larado IDX. All rights reserved.
 </div>
+
 </div>
 </footer>
 
+<!-- JAVASCRIPT -->
+
 <script>
+
+/* MOBILE MENU */
+
 function toggleMenu() {
-  document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('navLinks')
+    .classList.toggle('open');
 }
+
+function closeMenu() {
+  document.getElementById('navLinks')
+    .classList.remove('open');
+}
+
+/* PRODUCT FILTER */
 
 let currentCategory = 'All';
 
 function setCategory(category, button) {
+
   currentCategory = category;
 
-  document.querySelectorAll('.filter').forEach(b =>
-    b.classList.remove('active')
-  );
+  document.querySelectorAll('.filter').forEach(btn => {
+    btn.classList.remove('active');
+  });
 
   button.classList.add('active');
+
   filterProducts();
 }
 
 function filterProducts() {
-  const search = document.getElementById('search')
+
+  const search = document
+    .getElementById('search')
     .value.toLowerCase();
 
-  document.querySelectorAll('.product').forEach(product => {
+  const products = document.querySelectorAll('.product');
+
+  let visibleCount = 0;
+
+  products.forEach(product => {
+
     const matchesCategory =
       currentCategory === 'All' ||
       product.dataset.category === currentCategory;
@@ -818,15 +1808,37 @@ function filterProducts() {
     const matchesSearch =
       product.innerText.toLowerCase().includes(search);
 
-    product.style.display =
-      matchesCategory && matchesSearch ? 'block' : 'none';
+    if (matchesCategory && matchesSearch) {
+      product.style.display = 'block';
+      visibleCount++;
+    } else {
+      product.style.display = 'none';
+    }
+
   });
+
+  document.getElementById('noResults').style.display =
+    visibleCount === 0 ? 'block' : 'none';
+
 }
 
+/* NEWSLETTER DEMO */
+
 function subscribe(event) {
+
   event.preventDefault();
-  alert('Thank you for subscribing to Larado IDX!');
+
+  alert(
+    'Thank you for your interest in Larado IDX! Newsletter registration is not yet connected.'
+  );
+
 }
+
+/* CURRENT YEAR */
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
 </script>
 
 </body>
